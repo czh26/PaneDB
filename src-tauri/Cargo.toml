@@ -6,7 +6,7 @@ description = "PaneDB — Modern multi-pane database workbench"
 
 [lib]
 name = "panedb_app_lib"
-crate-type = ["staticlib", "cdylib", "rlib"]
+crate-type = ["rlib"]
 
 [build-dependencies]
 tauri-build.workspace = true

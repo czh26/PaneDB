@@ -57,6 +57,12 @@ panedb-tunnel = { path = "crates/panedb-tunnel" }
 panedb-drivers = { path = "crates/panedb-drivers" }
 panedb-mcp = { path = "crates/panedb-mcp" }
 
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = 0
+
 [profile.release]
 lto = "thin"
 codegen-units = 1

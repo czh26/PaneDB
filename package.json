@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "pretauri": "node scripts/clean-target.mjs",
+    "tauri": "tauri",
+    "clean:target": "node scripts/clean-target.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.18.0",
