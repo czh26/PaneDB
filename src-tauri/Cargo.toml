@@ -1,0 +1,31 @@
+[package]
+name = "panedb-app"
+version.workspace = true
+edition.workspace = true
+description = "PaneDB — Modern multi-pane database workbench"
+
+[lib]
+name = "panedb_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+chrono.workspace = true
+panedb-core.workspace = true
+panedb-drivers.workspace = true
+panedb-mcp.workspace = true
+panedb-sql.workspace = true
+panedb-storage.workspace = true
+panedb-tunnel.workspace = true
+rfd.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true

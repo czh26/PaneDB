@@ -1,0 +1,37 @@
+[package]
+name = "panedb-drivers"
+version.workspace = true
+edition.workspace = true
+
+[features]
+default = ["postgres", "mysql", "mssql", "redis", "mongodb", "localfile"]
+postgres = ["dep:tokio-postgres", "dep:tokio-postgres-rustls"]
+mysql = ["dep:mysql_async"]
+mssql = ["dep:tiberius"]
+redis = ["dep:redis"]
+mongodb = ["dep:mongodb"]
+localfile = ["dep:datafusion"]
+
+[dependencies]
+async-trait.workspace = true
+base64.workspace = true
+chrono.workspace = true
+csv.workspace = true
+datafusion = { workspace = true, optional = true }
+futures-util.workspace = true
+mongodb = { workspace = true, optional = true }
+mysql_async = { workspace = true, optional = true }
+panedb-core.workspace = true
+panedb-sql.workspace = true
+panedb-tunnel.workspace = true
+redis = { workspace = true, optional = true }
+rustls.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tiberius = { workspace = true, optional = true }
+tokio.workspace = true
+tokio-postgres = { workspace = true, optional = true }
+tokio-postgres-rustls = { workspace = true, optional = true }
+tokio-util.workspace = true
+tracing.workspace = true
+uuid.workspace = true

@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "dockview/dist/styles/dockview.css";
+
+:root {
+  color-scheme: light dark;
+
+  /* Raw light & dark palette tokens */
+  --bg-canvas-light: #f5f7fa;
+  --bg-canvas-dark: #11141a;
+
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #171b23;
+
+  --bg-elevated-light: #edf0f5;
+  --bg-elevated-dark: #1d222c;
+
+  --bg-hover-light: #e5e9f0;
+  --bg-hover-dark: #252b37;
+
+  --bg-active-light: #dbe6fa;
+  --bg-active-dark: #1f2d45;
+
+  --border-subtle-light: #dfe4ec;
+  --border-subtle-dark: #272e3b;
+
+  --border-strong-light: #c6cedb;
+  --border-strong-dark: #384152;
+
+  --ink-primary-light: #161b22;
+  --ink-primary-dark: #e6edf3;
+
+  --ink-secondary-light: #4e5968;
+  --ink-secondary-dark: #97a3b4;
+
+  --ink-muted-light: #818c9c;
+  --ink-muted-dark: #636f80;
+
+  --accent-light: #1d63dc;
+  --accent-dark: #4c9aff;
+  --accent-ink-light: #ffffff;
+  --accent-ink-dark: #0a1426;
+
+  --danger-light: #d1242f;
+  --danger-dark: #f87171;
+  --danger-bg-light: #feeceb;
+  --danger-bg-dark: #38181c;
+
+  --warn-light: #b45309;
+  --warn-dark: #fbbf24;
+  --warn-bg-light: #fef3c7;
+  --warn-bg-dark: #332710;
+
+  --ok-light: #0d7a4f;
+  --ok-dark: #34d399;
+  --ok-bg-light: #e6f7ef;
+  --ok-bg-dark: #112b20;
+
+  --scrollbar-thumb-light: #bcc4d0;
+  --scrollbar-thumb-dark: #3a4354;
+  --scrollbar-track-light: #eef1f5;
+  --scrollbar-track-dark: #151922;
+
+  /* Resolved semantic tokens (light-dark with media fallback) */
+  --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+  --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+  --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+  --bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+  --bg-active: light-dark(var(--bg-active-light), var(--bg-active-dark));
+  --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+  --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+  --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+  --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+  --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+  --accent: light-dark(var(--accent-light), var(--accent-dark));
+  --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+  --danger: light-dark(var(--danger-light), var(--danger-dark));
+  --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+  --warn: light-dark(var(--warn-light), var(--warn-dark));
+  --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+  --ok: light-dark(var(--ok-light), var(--ok-dark));
+  --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+  --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+  --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+
+/* Reflect explicit <meta name="color-scheme"> override back onto :root */
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+  *::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--ink-primary);
+  background-color: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.selectable {
+  user-select: text;
+}
+
+.truncate-single {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-inline-size: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Native <dialog> modal discipline */
+dialog.panedb-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+  max-width: min(92vw, 780px);
+  max-height: 88vh;
+  overflow: hidden;
+}
+
+dialog.panedb-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.panedb-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.panedb-dialog::backdrop {
+  background: rgba(8, 12, 18, 0.54);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Dockview precision workbench theme */
+.panedb-dockview {
+  --dv-background-color: var(--bg-canvas);
+  --dv-paneview-header-border-color: var(--border-subtle);
+  --dv-tabs-and-actions-container-background-color: var(--bg-elevated);
+  --dv-tabs-and-actions-container-height: 33px;
+  --dv-activegroup-visiblepanel-tab-background-color: var(--bg-surface);
+  --dv-activegroup-hiddenpanel-tab-background-color: transparent;
+  --dv-inactivegroup-visiblepanel-tab-background-color: var(--bg-surface);
+  --dv-inactivegroup-hiddenpanel-tab-background-color: transparent;
+  --dv-activegroup-visiblepanel-tab-color: var(--ink-primary);
+  --dv-activegroup-hiddenpanel-tab-color: var(--ink-secondary);
+  --dv-inactivegroup-visiblepanel-tab-color: var(--ink-secondary);
+  --dv-inactivegroup-hiddenpanel-tab-color: var(--ink-muted);
+  --dv-tab-divider-color: var(--border-subtle);
+  --dv-group-view-background-color: var(--bg-surface);
+  --dv-separator-border: var(--border-subtle);
+  --dv-drag-over-background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+  --dv-drag-over-border-color: var(--accent);
+  --dv-tabs-container-scrollbar-color: var(--scrollbar-thumb);
+  --dv-tabs-and-actions-container-font-size: 12px;
+}
+
+.panedb-dockview .dv-tab {
+  border-right: 1px solid var(--border-subtle);
+  padding: 0 10px;
+}
+
+.panedb-dockview .dv-tab.dv-active-tab {
+  box-shadow: inset 0 2px 0 0 var(--accent);
+}
+
+.panedb-dockview .dv-tabs-and-actions-container {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* CodeMirror clean workbench skin */
+.cm-editor {
+  height: 100%;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.cm-editor.cm-focused {
+  outline: none;
+}
+
+.cm-gutters {
+  background-color: var(--bg-canvas) !important;
+  color: var(--ink-muted) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+}
+
+.cm-activeLine {
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent) !important;
+}
+
+.cm-activeLineGutter {
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent) !important;
+}
